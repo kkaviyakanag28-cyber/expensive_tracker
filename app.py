@@ -5,6 +5,7 @@ app = Flask(__name__)
 
 expenses = []
 amounts = []
+categories = []
 
 @app.route("/", methods=["GET", "POST"])
 def home():
@@ -13,16 +14,18 @@ def home():
 
         name = request.form.get("name")
         amount = float(request.form.get("amount"))
+        category = request.form.get("category")
 
         expenses.append(name)
         amounts.append(amount)
+        categories.append(category)
 
         return redirect("/")
 
     items = ""
 
     for i in range(len(expenses)):
-        items += f"<li>{expenses[i]} - Rs.{amounts[i]} <a href='/delete/{i}'>Delete</a></li>"
+        items += f"<li>{expenses[i]} - Rs.{amounts[i]} - {categories[i]} <a href='/delete/{i}'>Delete</a></li>"
 
     total = sum(amounts)
 
@@ -39,6 +42,15 @@ def home():
         <form method="post">
             <input name="name" placeholder="Expense Name" required>
             <input name="amount" type="number" step="0.01" placeholder="Amount" required>
+
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option>Food</option>
+                <option>Travel</option>
+                <option>Shopping</option>
+                <option>Other</option>
+            </select>
+
             <button type="submit">Add Expense</button>
         </form>
 
@@ -58,6 +70,7 @@ def delete(index):
     if 0 <= index < len(expenses):
         expenses.pop(index)
         amounts.pop(index)
+        categories.pop(index)
 
     return redirect("/")
 
