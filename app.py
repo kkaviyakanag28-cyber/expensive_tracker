@@ -22,10 +22,15 @@ def home():
 
         return redirect("/")
 
+    search = request.args.get("search", "").lower()
+
     items = ""
 
     for i in range(len(expenses)):
-        items += f"<li>{expenses[i]} - Rs.{amounts[i]} - {categories[i]} <a href='/delete/{i}'>Delete</a></li>"
+
+        if search in expenses[i].lower():
+
+            items += f"<li>{expenses[i]} - Rs.{amounts[i]} - {categories[i]} <a href='/delete/{i}'>Delete</a></li>"
 
     total = sum(amounts)
 
@@ -52,6 +57,13 @@ def home():
             </select>
 
             <button type="submit">Add Expense</button>
+        </form>
+
+        <h2>Search Expenses</h2>
+
+        <form method="get">
+            <input name="search" placeholder="Search expense name" value="{search}">
+            <button type="submit">Search</button>
         </form>
 
         <h2>My Expenses</h2>
